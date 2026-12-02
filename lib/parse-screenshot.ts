@@ -1,9 +1,8 @@
-import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { generateText, Output } from 'ai'
 import { z } from 'zod'
 import { MAX_TEAMS_PER_MATCH, type MatchRowInput } from '@/lib/scoring'
 
-const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY })
+const SCREENSHOT_MODEL = 'google/gemini-3.8-flash'
 
 const matchResultSchema = z.object({
   teams: z.array(
@@ -39,7 +38,7 @@ export async function parseMatchScreenshots(
   images: { data: Uint8Array; mediaType: string }[],
 ): Promise<MatchRowInput[]> {
   const { output } = await generateText({
-    model: google('gemini-2.5-flash'),
+    model: SCREENSHOT_MODEL,
     output: Output.object({ schema: matchResultSchema }),
     messages: [
       {

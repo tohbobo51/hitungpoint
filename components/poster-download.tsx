@@ -52,7 +52,7 @@ export function PosterDownload({ sessionName, standings, matchNumbers }: Props) 
           {error}
         </p>
       ) : null}
-      <div aria-hidden="true" className="pointer-events-none fixed top-0 left-[-200vw]">
+      <div aria-hidden="true" className="pointer-events-none absolute top-0 left-0 h-0 w-0 overflow-hidden">
         <Poster
           ref={posterRef}
           sessionName={sessionName}

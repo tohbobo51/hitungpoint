@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useId, useState, useTransition, type FormEvent } from 'react'
 import { parseScreenshotsAction, saveMatchAction } from '@/app/actions/tournament'
+import { compressScreenshot } from '@/lib/compress-image'
 import {
   MAX_MATCH_NUMBER,
   MAX_TEAMS_PER_MATCH,
@@ -72,12 +73,11 @@ export function MatchEditor({ sessionId, suggestedMatchNumber }: Props) {
 
   function handleParse(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const fileCount = formData
+    const selectedFiles = new FormData(event.currentTarget)
       .getAll('screenshots')
-      .filter((value) => value instanceof File && value.size > 0).length
+      .filter((value): value is File => value instanceof File && value.size > 0)
 
-    if (fileCount < 1 || fileCount > MAX_SCREENSHOTS) {
+    if (selectedFiles.length < 1 || selectedFiles.length > MAX_SCREENSHOTS) {
       setError(`Pilih 1 sampai ${MAX_SCREENSHOTS} screenshot.`)
       return
     }
@@ -85,19 +85,29 @@ export function MatchEditor({ sessionId, suggestedMatchNumber }: Props) {
     setError(null)
     setMessage(null)
     startTransition(async () => {
-      const result = await parseScreenshotsAction(sessionId, formData)
-      if (!result.ok) {
-        setError(result.error)
-        return
+      try {
+        const uploadData = new FormData()
+        for (const file of await Promise.all(selectedFiles.map(compressScreenshot))) {
+          uploadData.append('screenshots', file)
+        }
+
+        const result = await parseScreenshotsAction(sessionId, uploadData)
+        if (!result.ok) {
+          setError(result.error)
+          return
+        }
+        setRows(
+          result.data.map((row) => ({
+            placement: String(row.placement),
+            teamName: row.teamName,
+            kills: String(row.kills),
+          })),
+        )
+        setMessage('Hasil bacaan AI sudah masuk ke tabel. Periksa dan perbaiki sebelum menyimpan.')
+      } catch (uploadError) {
+        console.error('[screenshot-upload]', uploadError)
+        setError('Screenshot gagal diproses. Coba lagi atau isi tabel secara manual.')
       }
-      setRows(
-        result.data.map((row) => ({
-          placement: String(row.placement),
-          teamName: row.teamName,
-          kills: String(row.kills),
-        })),
-      )
-      setMessage('Hasil bacaan AI sudah masuk ke tabel. Periksa dan perbaiki sebelum menyimpan.')
     })
   }
 
