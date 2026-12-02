@@ -1,8 +1,9 @@
+import { google } from '@ai-sdk/google'
 import { generateText, Output } from 'ai'
 import { z } from 'zod'
 import { MAX_TEAMS_PER_MATCH, type MatchRowInput } from '@/lib/scoring'
 
-const SCREENSHOT_MODEL = 'google/gemini-3.8-flash'
+const SCREENSHOT_MODEL = google('gemini-2.5-flash')
 
 const matchResultSchema = z.object({
   teams: z.array(
