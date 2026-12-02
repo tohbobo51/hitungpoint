@@ -1,8 +1,16 @@
+import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { generateText, Output } from 'ai'
 import { z } from 'zod'
 import { MAX_TEAMS_PER_MATCH, type MatchRowInput } from '@/lib/scoring'
 
-const SCREENSHOT_MODEL = 'google/gemini-3.8-flash'
+// Memanggil Gemini API langsung dengan API key dari Google AI Studio.
+const SCREENSHOT_MODEL = 'gemini-3.8-flash'
+
+function screenshotModel() {
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) throw new Error('GEMINI_API_KEY belum diisi di environment server.')
+  return createGoogleGenerativeAI({ apiKey })(SCREENSHOT_MODEL)
+}
 
 const matchResultSchema = z.object({
   teams: z.array(
@@ -38,7 +46,7 @@ export async function parseMatchScreenshots(
   images: { data: Uint8Array; mediaType: string }[],
 ): Promise<MatchRowInput[]> {
   const { output } = await generateText({
-    model: SCREENSHOT_MODEL,
+    model: screenshotModel(),
     output: Output.object({ schema: matchResultSchema }),
     messages: [
       {
