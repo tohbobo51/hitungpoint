@@ -76,7 +76,7 @@ Build exactly this first. Keep anything else out of version 1.
 
 Please style this project with a Modern theme. Apply the following design guidelines: Use a Modern theme when styling. Aim for a polished product-design look with crisp typography, quiet neutrals, refined accent color, soft layered cards, and balanced contemporary spacing.
 
-saya mau gambarnya seperti digambar yang saya kirim ada di repo ini dan kalau pointnya sama di ambil dari total kill terbanyak kalau killnya sama di ambil placemen terbaik match 3 , lalu buat supaya aku bisa buat langsung banyak misal Namanya Jam 18.00 C1 nanti di klik masuk ke pointnya terus ada 18.00 C2 dst, lalu tampilan webnya buat modern warnanya ada ada background gambar supaya ga terlalu polos dan ini api key gemini AQ.Ab8RN6KdK_IubADp-dGX4RMIJiGPVmR2KHfAju6B94b4ag2SD
+saya mau gambarnya seperti digambar yang saya kirim ada di repo ini dan kalau pointnya sama di ambil dari total kill terbanyak kalau killnya sama di ambil placemen terbaik match 3 , lalu buat supaya aku bisa buat langsung banyak misal Namanya Jam 18.00 C1 nanti di klik masuk ke pointnya terus ada 18.00 C2 dst, lalu tampilan webnya buat modern warnanya ada ada background gambar supaya ga terlalu polos dan ini api key gemini [API key disembunyikan - gunakan env var GEMINI_API_KEY]
 
 Oh iya Jadikan 2 Role Admin dan orang biasa, ada halaman di garis 3 hitung point khusus orang biasa itu local jadi cuma bisa dilihat dia sendiri bisa menggunakan hitung manual/otomatis, 
 dan ada admin yang tampil di web utama bisa di lihat semua orang
